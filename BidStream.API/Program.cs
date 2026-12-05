@@ -1,10 +1,12 @@
 using BidStream.Infrastructure;
+using BidStream.Application;
 using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services
-    .AddInfrastructureDependencies(builder.Configuration);
+    .AddInfrastructureDependencies(builder.Configuration)
+    .AddApplicationDependencies();
 
 // Add services to the container.
 

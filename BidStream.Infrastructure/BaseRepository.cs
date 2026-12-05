@@ -1,4 +1,5 @@
 ﻿using BidStream.Application.Interfaces;
+using BidStream.Application.Interfaces.Repositories;
 using BidStream.Domain;
 using Microsoft.EntityFrameworkCore;
 using System;

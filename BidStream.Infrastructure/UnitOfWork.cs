@@ -9,23 +9,20 @@ namespace BidStream.Infrastructure
 {
     internal class UnitOfWork : IUnitOfWork
     {
-        private readonly AppDbContext _appDbContext;
-        public UnitOfWork(
-            AppDbContext appDbContext,
-             ICategoryRepository categoriesRepo,
-             IItemRepository itemsRepo)
+        private readonly AppDbContext _context;
+
+        public UnitOfWork(AppDbContext context)
         {
-            _appDbContext = appDbContext;
-            CategoriesRepo = categoriesRepo;
-            ItemsRepo = itemsRepo;
+            _context = context;
         }
 
-        public ICategoryRepository CategoriesRepo { get; }
-        public IItemRepository ItemsRepo { get; }
+        public Task BeginTransactionAsync(CancellationToken ct) => _context.Database.BeginTransactionAsync(ct);
 
-        public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
-        {
-            return _appDbContext.SaveChangesAsync(cancellationToken);
-        }
+        public Task CommitTransactionAsync(CancellationToken ct) => _context.Database.CommitTransactionAsync(ct);
+
+        public Task RollbackTransactionAsync(CancellationToken ct) => _context.Database.RollbackTransactionAsync(ct);
+
+        public Task<int> SaveChangesAsync(CancellationToken ct) => _context.SaveChangesAsync(ct);
+
     }
 }

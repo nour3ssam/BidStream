@@ -15,10 +15,5 @@ namespace BidStream.Application.Interfaces.Repositories
         void Update(T entity);
         void Delete(T entity);
 
-
-
-        //   Task CommitTransactionAsync(CancellationToken cancellationToken);
-        //    Task RollbackTransactionAsync(CancellationToken cancellationToken);
-        //  IDbContextTransaction BeginTransaction();
     }
 }
