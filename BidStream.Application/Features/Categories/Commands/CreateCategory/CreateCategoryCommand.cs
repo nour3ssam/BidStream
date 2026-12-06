@@ -9,7 +9,7 @@ using System.Text;
 
 namespace BidStream.Application.Features.Categories.Commands.CreateCategory
 {
-    public class CreateCategoryCommand : IRequest<CreateCategoryCommandResponse>
+    public class CreateCategoryCommand : IRequest<CreateCategoryCommandResponse >
     {
         public string Name { get; set; } = null!;
         public string? Description { get; set; }
