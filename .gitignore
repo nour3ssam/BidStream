@@ -43,3 +43,7 @@ Thumbs.db
 ####################################
 .env
 .env.*
+
+# Publish profiles
+*.pubxml
+*.pubxml.user
