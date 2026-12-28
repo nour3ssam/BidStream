@@ -9,9 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BidStream.API.Controllers
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class CategoryController : ControllerBase
+    public class CategoryController : ApiControllerBase
     {
         private readonly IMediator _mediator;
         public CategoryController(IMediator mediator)
@@ -22,36 +20,31 @@ namespace BidStream.API.Controllers
         [HttpGet]
         public async Task<ActionResult<BaseResponse<List<GetAllCategoriesQueryResponse>>>> GetAll(CancellationToken cancellationToken)
         {
-            var response = await _mediator.Send(new GetAllCategoriesQuery(), cancellationToken);
-            return StatusCode(response.Meta.Code, response);
+            return await HandleResponse(await _mediator.Send(new GetAllCategoriesQuery(), cancellationToken));
         }
 
         [HttpGet("{id:int}")]
         public async Task<ActionResult<BaseResponse<GetCategoryByIdQueryResponse>>> GetById(int id, CancellationToken cancellationToken)
         {
-            var response = await _mediator.Send(new GetCategoryByIdQuery { Id = id }, cancellationToken);
-            return StatusCode(response.Meta.Code, response);
+            return await HandleResponse(await _mediator.Send(new GetCategoryByIdQuery { Id = id }, cancellationToken));
         }
 
         [HttpPost]
         public async Task<ActionResult<BaseResponse<CreateCategoryCommandResponse>>> Create([FromBody] CreateCategoryCommand command, CancellationToken cancellationToken)
         {
-            var response = await _mediator.Send(command, cancellationToken);
-            return StatusCode(response.Meta.Code, response);
+            return await HandleResponse(await _mediator.Send(command, cancellationToken));
         }
 
         [HttpPut]
         public async Task<ActionResult<BaseResponse<UpdateCategoryCommandResponse>>> Update([FromBody] UpdateCategoryCommand command, CancellationToken cancellationToken)
         {
-            var response = await _mediator.Send(command, cancellationToken);
-            return StatusCode(response.Meta.Code, response);
+            return await HandleResponse(await _mediator.Send(command, cancellationToken));
         }
 
         [HttpDelete("{id:int}")]
         public async Task<ActionResult<BaseResponse<bool>>> Delete(int id, CancellationToken cancellationToken)
         {
-            var response = await _mediator.Send(new DeleteCategoryCommand { Id = id }, cancellationToken);
-            return StatusCode(response.Meta.Code, response);
+            return await HandleResponse(await _mediator.Send(new DeleteCategoryCommand { Id = id }, cancellationToken));
         }
     }
 }
