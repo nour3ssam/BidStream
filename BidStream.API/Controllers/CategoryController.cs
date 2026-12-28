@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BidStream.API.Controllers
 {
+    [Route("api/categories")]
     public class CategoryController : ApiControllerBase
     {
         private readonly IMediator _mediator;
@@ -24,7 +25,7 @@ namespace BidStream.API.Controllers
         }
 
         [HttpGet("{id:int}")]
-        public async Task<ActionResult<BaseResponse<GetCategoryByIdQueryResponse>>> GetById(int id, CancellationToken cancellationToken)
+        public async Task<ActionResult<BaseResponse<GetCategoryByIdQueryResponse>>> GetById([FromRoute] int id, CancellationToken cancellationToken)
         {
             return await HandleResponse(await _mediator.Send(new GetCategoryByIdQuery { Id = id }, cancellationToken));
         }
@@ -42,7 +43,7 @@ namespace BidStream.API.Controllers
         }
 
         [HttpDelete("{id:int}")]
-        public async Task<ActionResult<BaseResponse<bool>>> Delete(int id, CancellationToken cancellationToken)
+        public async Task<ActionResult<BaseResponse<bool>>> Delete([FromRoute] int id, CancellationToken cancellationToken)
         {
             return await HandleResponse(await _mediator.Send(new DeleteCategoryCommand { Id = id }, cancellationToken));
         }
