@@ -17,7 +17,7 @@ namespace BidStream.Infrastructure
         {
             _context = context;
         }
-        public async Task<List<T>> GetAllAsync(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken = default, bool asNoTracking = true)
+        public async Task<List<T>> GetAllAsync(Expression<Func<T, bool>>? predicate = null, CancellationToken cancellationToken = default, bool asNoTracking = true)
         {
             IQueryable<T> query = _context.Set<T>();
 
